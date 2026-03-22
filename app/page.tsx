@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllPosts } from "../lib/markdown";
 
 export default async function Home() {
@@ -29,17 +30,17 @@ export default async function Home() {
           {featured.map((p, i) => {
             const spanClass =
               i === 0 || i === 3 ? "mag-item span-2" : "mag-item";
+            const imgSrc =
+              p.image ??
+              `https://images.unsplash.com/photo-1${i}?q=80&w=1200&auto=format&fit=crop`;
             return (
               <article className={spanClass} key={p.slug}>
-                <a
+                <Link
                   href={`/blog/${p.slug}`}
                   style={{ display: "block", height: "100%" }}
                 >
-                  <img
-                    src={`https://images.unsplash.com/photo-1${i}?q=80&w=1200&auto=format&fit=crop`}
-                    alt={p.title}
-                  />
-                </a>
+                  <img src={imgSrc} alt={p.title} />
+                </Link>
                 <div className="mag-caption">
                   <div className="kicker">Feature</div>
                   <h3>{p.title}</h3>
@@ -62,13 +63,12 @@ export default async function Home() {
         </div>
 
         <div className="mag-strip">
-          {featured.slice(0, 4).map((p, i) => (
-            <img
-              key={p.slug + "-strip-" + i}
-              src={`https://images.unsplash.com/photo-2${i}?q=80&w=800&auto=format&fit=crop`}
-              alt={p.title}
-            />
-          ))}
+          {featured.slice(0, 4).map((p, i) => {
+            const s =
+              p.image ??
+              `https://images.unsplash.com/photo-2${i}?q=80&w=800&auto=format&fit=crop`;
+            return <img key={p.slug + "-strip-" + i} src={s} alt={p.title} />;
+          })}
         </div>
       </main>
     </div>

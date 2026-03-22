@@ -1,3 +1,7 @@
+---
+image: Blackthorn.jpg
+---
+
 # Hello Blog
 
 weqkeopkqwoekqwoek
