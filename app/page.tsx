@@ -1,63 +1,74 @@
-import Image from "next/image";
+import { getAllPosts } from "../lib/markdown";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getAllPosts();
+  const featured = posts.slice(0, 8);
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      <nav className="site-nav">
+        <a className="brand" href="/">
+          Fluffy Palm Tree
+        </a>
+        <div className="nav-links">
+          <a href="/blog">Blog</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#about">About</a>
+        </div>
+      </nav>
+
+      <div className="mag-masthead">
+        <h1>CREATIVE MAG</h1>
+        <div className="mag-sub">
+          A curated selection of photography, still life and editorial features
+          — presented in a clean magazine layout.
+        </div>
+      </div>
+
+      <main>
+        <div className="mag-grid">
+          {featured.map((p, i) => {
+            const spanClass =
+              i === 0 || i === 3 ? "mag-item span-2" : "mag-item";
+            return (
+              <article className={spanClass} key={p.slug}>
+                <a
+                  href={`/blog/${p.slug}`}
+                  style={{ display: "block", height: "100%" }}
+                >
+                  <img
+                    src={`https://images.unsplash.com/photo-1${i}?q=80&w=1200&auto=format&fit=crop`}
+                    alt={p.title}
+                  />
+                </a>
+                <div className="mag-caption">
+                  <div className="kicker">Feature</div>
+                  <h3>{p.title}</h3>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div style={{ maxWidth: 960, margin: "28px auto", padding: "0 20px" }}>
+          <p className="mag-sub">
+            Our magazine is a vibrant tapestry of articles, features, and
+            stories that explore diverse aspects of lifestyle, including
+            wellness, travel, fashion, art, food, and relationships. We aim to
+            create a space where readers can find inspiration, practical tips,
+            and thoughtful, picture-making insights to enhance their overall
+            well-being and cultivate a life that aligns with their unique art
+            aspirations.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="mag-strip">
+          {featured.slice(0, 4).map((p, i) => (
+            <img
+              key={p.slug + "-strip-" + i}
+              src={`https://images.unsplash.com/photo-2${i}?q=80&w=800&auto=format&fit=crop`}
+              alt={p.title}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
       </main>
     </div>

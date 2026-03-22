@@ -1,26 +1,285 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap");
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fff9f6;
+  --muted: #6b5b53;
+  --accent: #f2d5c9;
+  --card: #fff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: linear-gradient(180deg, #fffdfa 0%, #fff7f1 40%);
+  color: var(--muted);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+
+/* Top nav */
+.site-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+}
+.brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  color: #2b2b2b;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 14px;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Hero layout: large art to left, copy to right */
+.site-hero {
+  padding: 72px 20px;
+}
+.hero-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 56% 44%;
+  gap: 28px;
+  align-items: center;
+}
+.hero-visual {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(30, 20, 15, 0.12);
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02),
+    rgba(255, 255, 255, 0.02)
+  );
+  pointer-events: none;
+}
+.hero-visual img {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-copy {
+  padding: 24px;
+}
+.hero-copy h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.02;
+  margin: 0 0 12px;
+  color: #1e1e1e;
+}
+.hero-copy p.lead {
+  font-size: 18px;
+  color: #50443f;
+  margin: 6px 0 18px;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.btn.primary {
+  background: #1f1a18;
+  color: #fff;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(30, 20, 15, 0.06);
+  color: var(--muted);
+}
+
+/* Gallery and cards */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 48px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(20, 15, 10, 0.06);
+}
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 12px;
+}
+.card-content h3 {
+  margin: 6px 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  color: #222;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hero-visual img {
+    height: 360px;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Magazine-style masthead */
+.mag-masthead {
+  max-width: 1200px;
+  margin: 18px auto 0;
+  padding: 24px 20px;
+  text-align: center;
+}
+.mag-masthead h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 92px;
+  letter-spacing: 6px;
+  margin: 6px 0;
+  color: #111;
+  line-height: 0.9;
+}
+.mag-sub {
+  max-width: 900px;
+  margin: 12px auto 24px;
+  color: #6a5c52;
+  font-style: italic;
+}
+
+/* Magazine grid: large left column, grid of cards on right */
+.mag-grid {
+  max-width: 1200px;
+  margin: 18px auto;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 160px;
+  gap: 18px;
+}
+.mag-item {
+  background: var(--card);
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 8px 26px rgba(20, 15, 10, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+.mag-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mag-caption {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #4d413a;
+}
+.mag-item .kicker {
+  font-size: 11px;
+  color: #8b8179;
+  margin-bottom: 6px;
+}
+.mag-item h3 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  color: #222;
+}
+
+.mag-item.span-2 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Footer small strip of images */
+.mag-strip {
+  max-width: 1200px;
+  margin: 34px auto 80px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.mag-strip img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .mag-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 140px;
+  }
+  .mag-item.span-2 {
+    grid-column: span 2;
+  }
+  .mag-masthead h1 {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 520px) {
+  .mag-masthead h1 {
+    font-size: 40px;
+  }
+  .mag-grid {
+    grid-template-columns: 1fr;
+  }
+  .mag-item.span-2 {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+  .mag-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
