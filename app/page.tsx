@@ -1,5 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts } from "../lib/markdown";
+
+function normalizeSrc(s?: string) {
+  if (!s)
+    return "https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=800&auto=format&fit=crop";
+  if (/^https?:\/\//.test(s) || s.startsWith("/")) return s;
+  if (s.startsWith("assets/")) return "/" + s;
+  return "/assets/" + s;
+}
 
 export default async function Home() {
   const posts = await getAllPosts();
@@ -7,11 +16,11 @@ export default async function Home() {
   return (
     <div>
       <nav className="site-nav">
-        <a className="brand" href="/">
+        <Link href="/" className="brand">
           Fluffy Palm Tree
-        </a>
+        </Link>
         <div className="nav-links">
-          <a href="/blog">Blog</a>
+          <Link href="/blog">Blog</Link>
           <a href="#gallery">Gallery</a>
           <a href="#about">About</a>
         </div>
@@ -30,16 +39,28 @@ export default async function Home() {
           {featured.map((p, i) => {
             const spanClass =
               i === 0 || i === 3 ? "mag-item span-2" : "mag-item";
-            const imgSrc =
+            const imgSrc = normalizeSrc(
               p.image ??
-              `https://images.unsplash.com/photo-1${i}?q=80&w=1200&auto=format&fit=crop`;
+                `https://images.unsplash.com/photo-1${i}?q=80&w=1200&auto=format&fit=crop`,
+            );
             return (
               <article className={spanClass} key={p.slug}>
-                <Link
-                  href={`/blog/${p.slug}`}
-                  style={{ display: "block", height: "100%" }}
-                >
-                  <img src={imgSrc} alt={p.title} />
+                <Link href={`/blog/${p.slug}`}>
+                  <div
+                    style={{
+                      display: "block",
+                      position: "relative",
+                      aspectRatio: "4 / 3",
+                    }}
+                  >
+                    <Image
+                      src={imgSrc}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </div>
                 </Link>
                 <div className="mag-caption">
                   <div className="kicker">Feature</div>
@@ -64,10 +85,24 @@ export default async function Home() {
 
         <div className="mag-strip">
           {featured.slice(0, 4).map((p, i) => {
-            const s =
+            const s = normalizeSrc(
               p.image ??
-              `https://images.unsplash.com/photo-2${i}?q=80&w=800&auto=format&fit=crop`;
-            return <img key={p.slug + "-strip-" + i} src={s} alt={p.title} />;
+                `https://images.unsplash.com/photo-2${i}?q=80&w=800&auto=format&fit=crop`,
+            );
+            return (
+              <div
+                key={p.slug + "-strip-" + i}
+                style={{ position: "relative", width: "100%", height: 140 }}
+              >
+                <Image
+                  src={s}
+                  alt={p.title}
+                  fill
+                  sizes="100vw"
+                  style={{ objectFit: "cover", borderRadius: 6 }}
+                />
+              </div>
+            );
           })}
         </div>
       </main>

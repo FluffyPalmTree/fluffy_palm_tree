@@ -1,5 +1,6 @@
 ---
 title: 初次發佈
+image: Blackthorn.jpg
 ---
 
 歡迎！這是一個使用本地 markdown 生成器的範例文章。
