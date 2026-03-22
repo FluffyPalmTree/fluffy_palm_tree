@@ -34,3 +34,24 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+---
+
+Local Markdown generator (Hugo-like)
+
+Usage
+
+1. Create a `content/` folder at repo root and add `*.md` files.
+2. Install dev deps and run:
+
+```bash
+npm install
+npm run build    # generate static HTML into `public/`
+npm run dev      # watch content/ and serve at http://localhost:3000
+```
+
+Notes
+
+- Each markdown file can include YAML frontmatter with `title:`.
+- Output: `public/<slug>/index.html` per file.
+- For image uploads or advanced themes, I can extend this generator.
