@@ -21,20 +21,13 @@ export default async function PostPage({ params }: { params: any }) {
       <main style={{ padding: 28 }}>
         <h1>{post.title}</h1>
         {post.image && (
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              height: 420,
-              margin: "18px 0",
-            }}
-          >
+          <div style={{ margin: "18px 0" }}>
             <Image
               src={normalizeSrc(post.image)}
               alt={post.title}
-              fill
-              sizes="100vw"
-              style={{ objectFit: "cover" }}
+              width={325}
+              height={400}
+              style={{ objectFit: "cover", borderRadius: 6 }}
             />
           </div>
         )}

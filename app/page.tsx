@@ -12,7 +12,8 @@ function normalizeSrc(s?: string) {
 
 export default async function Home() {
   const posts = await getAllPosts();
-  const featured = posts.slice(0, 8);
+  const featured = posts.slice(0, 6);
+
   return (
     <div>
       <nav className="site-nav">
@@ -20,91 +21,50 @@ export default async function Home() {
           Fluffy Palm Tree
         </Link>
         <div className="nav-links">
-          <Link href="/blog">Blog</Link>
-          <a href="#gallery">Gallery</a>
+          <Link href="/blog">Journal</Link>
+          <a href="#shop">Store</a>
           <a href="#about">About</a>
         </div>
       </nav>
 
-      <div className="mag-masthead">
-        <h1>CREATIVE MAG</h1>
-        <div className="mag-sub">
-          A curated selection of photography, still life and editorial features
-          — presented in a clean magazine layout.
-        </div>
-      </div>
+      <header className="prod-header">
+        <h2>TAPERS</h2>
+        <p className="muted">Functional & Purposeful</p>
+      </header>
 
       <main>
-        <div className="mag-grid">
-          {featured.map((p, i) => {
-            const spanClass =
-              i === 0 || i === 3 ? "mag-item span-2" : "mag-item";
-            const imgSrc = normalizeSrc(
-              p.image ??
-                `https://images.unsplash.com/photo-1${i}?q=80&w=1200&auto=format&fit=crop`,
-            );
+        <section className="prod-grid">
+          {featured.map((p) => {
+            const img = normalizeSrc(p.image);
             return (
-              <article className={spanClass} key={p.slug}>
+              <article className="prod-card" key={p.slug}>
                 <Link href={`/blog/${p.slug}`}>
-                  <div
-                    style={{
-                      display: "block",
-                      position: "relative",
-                      aspectRatio: "4 / 3",
-                    }}
-                  >
+                  <div className="prod-image">
                     <Image
-                      src={imgSrc}
+                      src={img}
                       alt={p.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      style={{ objectFit: "cover" }}
+                      width={420}
+                      height={420}
+                      loading="eager"
+                      style={{
+                        objectFit: "cover",
+                        width: "100%",
+                        height: "auto",
+                      }}
                     />
                   </div>
                 </Link>
-                <div className="mag-caption">
-                  <div className="kicker">Feature</div>
+                <div className="prod-meta">
+                  <div className="kicker">MADE TO ORDER</div>
                   <h3>{p.title}</h3>
+                  <div className="subtitle">
+                    {(p as any).description ?? "—"}
+                  </div>
                 </div>
               </article>
             );
           })}
-        </div>
-
-        <div style={{ maxWidth: 960, margin: "28px auto", padding: "0 20px" }}>
-          <p className="mag-sub">
-            Our magazine is a vibrant tapestry of articles, features, and
-            stories that explore diverse aspects of lifestyle, including
-            wellness, travel, fashion, art, food, and relationships. We aim to
-            create a space where readers can find inspiration, practical tips,
-            and thoughtful, picture-making insights to enhance their overall
-            well-being and cultivate a life that aligns with their unique art
-            aspirations.
-          </p>
-        </div>
-
-        <div className="mag-strip">
-          {featured.slice(0, 4).map((p, i) => {
-            const s = normalizeSrc(
-              p.image ??
-                `https://images.unsplash.com/photo-2${i}?q=80&w=800&auto=format&fit=crop`,
-            );
-            return (
-              <div
-                key={p.slug + "-strip-" + i}
-                style={{ position: "relative", width: "100%", height: 140 }}
-              >
-                <Image
-                  src={s}
-                  alt={p.title}
-                  fill
-                  sizes="100vw"
-                  style={{ objectFit: "cover", borderRadius: 6 }}
-                />
-              </div>
-            );
-          })}
-        </div>
+        </section>
       </main>
     </div>
   );
